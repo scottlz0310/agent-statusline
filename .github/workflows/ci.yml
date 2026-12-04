@@ -11,6 +11,7 @@ jobs:
   check:
     permissions:
       contents: read
+      id-token: write
     name: Check & Lint
     runs-on: windows-latest
     steps:
@@ -57,7 +58,7 @@ jobs:
         with:
           files: lcov.info
           fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
   installer-linux:
     permissions:
