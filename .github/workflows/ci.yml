@@ -5,8 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+permissions: {}
+
 jobs:
   check:
+    permissions:
+      contents: read
+      id-token: write
     name: Check & Lint
     runs-on: windows-latest
     steps:
@@ -53,9 +58,11 @@ jobs:
         with:
           files: lcov.info
           fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
   installer-linux:
+    permissions:
+      contents: read
     name: Test Linux installer
     runs-on: ubuntu-latest
     steps:
