@@ -5,8 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+permissions: {}
+
 jobs:
   check:
+    permissions:
+      contents: read
     name: Check & Lint
     runs-on: windows-latest
     steps:
@@ -56,6 +60,8 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   installer-linux:
+    permissions:
+      contents: read
     name: Test Linux installer
     runs-on: ubuntu-latest
     steps:
