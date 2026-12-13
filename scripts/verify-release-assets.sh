@@ -47,11 +47,14 @@ for target in $targets; do
     hash=$(sha256sum "$dir/$archive" | awk '{ print $1 }')
     [ "$(cat "$dir/$archive.sha256")" = "$hash *$archive" ] || fail "checksum mismatch for $archive"
 
-    [ "$(unzip -Z1 "$dir/$archive")" = "$bin" ] || fail "$archive must contain only $bin at its root"
+    # windows-latest の Git Bash には unzip が無い (actions/runner-images#15504) ため、全 runner にある python3 で ZIP を扱う。
+    # Windows の print は改行が CRLF になり比較に CR が残るので、末尾の改行は出さない。
+    entries=$(python3 -c 'import sys, zipfile; print("\n".join(zipfile.ZipFile(sys.argv[1]).namelist()), end="")' "$dir/$archive")
+    [ "$entries" = "$bin" ] || fail "$archive must contain only $bin at its root"
 
     if [ "$target" = "$run_target" ]; then
         run_dir=$(mktemp -d)
-        unzip -q "$dir/$archive" -d "$run_dir"
+        python3 -m zipfile -e "$dir/$archive" "$run_dir"
         chmod +x "$run_dir/$bin"
         reported=$("$run_dir/$bin" --version)
         rm -rf -- "$run_dir"
