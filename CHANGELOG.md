@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - GitHub Actions の CI にジョブ単位の最小権限を明示し、Code scanning の権限未指定の指摘に対応。
 - Codecov のアップロード認証を GitHub Actions の OIDC に移行し、アップロードを行うジョブにのみ `id-token: write` を付与。
+- `windows-latest` の runner image から `unzip` が消え、Release の Windows 向け asset 検証が失敗する問題を、ZIP の検査と展開を `python3` に置き換えて解消。
 
 ### Changed
 
