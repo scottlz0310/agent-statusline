@@ -250,13 +250,9 @@ agent-statusline config --no-mouse
 本リポジトリではコミット前・プッシュ前の品質検査に [Lefthook](https://github.com/evilmartians/lefthook) を採用しています。初回クローン時にフックを有効化してください。
 
 ```bash
-# Lefthook CLI のインストール
-# Windows (winget)
-winget install evilmartians.lefthook
-# macOS / Linux (Homebrew)
-brew install lefthook
-# または Go
-go install github.com/evilmartians/lefthook/v2@latest
+# Lefthook CLI のインストール（版は mise.toml）。mise install は PATH に入れないため、
+# mise activate で有効化するか、コマンドに mise exec -- を付ける
+mise install
 
 # Git フックの登録
 lefthook install
