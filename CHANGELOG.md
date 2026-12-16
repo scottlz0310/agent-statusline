@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- README と `Cargo.toml` が MIT と明記しているライセンスの全文を、`LICENSE` として追加した。あわせて、改行を LF に固定する `.gitattributes` を追加した。
+
 ### Fixed
 
 - GitHub Actions の CI にジョブ単位の最小権限を明示し、Code scanning の権限未指定の指摘に対応。
