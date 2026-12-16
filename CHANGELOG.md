@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- 共有 lint（`scottlz0310/.github` の `workflow-lint` と `data-lint`）を、commit 時（lefthook）と CI に導入した。ワークフローの構文と意味、JSON / YAML の構文を検査する。
 - README と `Cargo.toml` が MIT と明記しているライセンスの全文を、`LICENSE` として追加した。あわせて、改行を LF に固定する `.gitattributes` を追加した。
 
 ### Fixed
